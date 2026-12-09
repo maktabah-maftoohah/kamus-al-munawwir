@@ -529,13 +529,15 @@ class FlipbookApp {
 
   async renderEvidenceDrawer() {
     const pageNum = Math.max(1, this.leaf + 1 - this.pageOffset());
+    const activeLt = findLetterForPage(this.collection?.letters, this.volume, pageNum);
     const matchingEntries = [];
-    for (const lt of this.collection?.letters || []) {
-      const span = lt.page_span;
-      if (span?.start_page && span?.end_page && (pageNum < span.start_page || pageNum > span.end_page)) {
-        continue;
-      }
-      if (!lt.entry_count) continue;
+    let pageOcr = null;
+
+    const targetLetters = activeLt !== null
+      ? (this.collection?.letters || []).filter(lt => lt.order === activeLt)
+      : (this.collection?.letters || []);
+
+    for (const lt of targetLetters) {
       let data = this.letterCache.get(lt.order);
       if (!data) {
         const resp = await fetch(`./data/letters/${String(lt.order).padStart(2, '0')}.json`);
@@ -547,19 +549,32 @@ class FlipbookApp {
       for (const entry of data?.entries || []) {
         if (entry.page_ref?.page === pageNum) matchingEntries.push(entry);
       }
+      if (!pageOcr) {
+        pageOcr = (data?.pages || []).find(p => p.page === pageNum) || null;
+      }
     }
 
-    if (matchingEntries.length === 0) {
+    if (matchingEntries.length === 0 && !pageOcr) {
       this.fbEvidenceBody.innerHTML = `<p style="color:var(--fb-muted);">${escapeHtml(this.t('noIndexedEntries'))}</p>`;
       return;
     }
 
-    this.fbEvidenceBody.innerHTML = matchingEntries.map(e => `
+    const entriesHtml = matchingEntries.map(e => `
       <div class="fb-ev-entry">
         <div class="fb-ev-arabic" lang="ar" dir="rtl">${escapeHtml(e.headword)}</div>
         ${(e.senses || []).map(s => `<div>${escapeHtml(`${s.order}. ${s.meaning_id || ''}`)}</div>`).join('')}
       </div>
     `).join('');
+
+    const ocrHtml = pageOcr ? `
+      <div class="fb-ev-entry">
+        <div style="font-weight:700; margin-bottom:0.4rem;">${escapeHtml(this.formatPageLabel(this.volume, this.leaf))}</div>
+        <div class="fb-ev-arabic" lang="ar" dir="rtl">${escapeHtml(pageOcr.arabic_text || '')}</div>
+        <div style="margin-top:0.65rem; font-size:0.86rem; white-space:pre-line;">${escapeHtml(pageOcr.bilingual_text || '')}</div>
+      </div>
+    ` : '';
+
+    this.fbEvidenceBody.innerHTML = `${entriesHtml}${ocrHtml}`;
   }
 
   showToast(msg) {

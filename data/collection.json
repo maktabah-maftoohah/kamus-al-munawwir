@@ -3,19 +3,24 @@
   "title": "Maktabah Maftoohah — Kamus Al-Munawwir",
   "title_ar": "قاموس المنوّر (عربي – إندونيسي / ملايوي)",
   "author": "K.H. Ahmad Warson Munawwir (1934–2013 CE)",
-  "status": "awaiting_verified_source",
+  "status": "active",
   "provenance": {
     "primary_edition": "Kamus Al-Munawwir: Arab–Indonesia Terlengkap (Pustaka Progressif, Surabaya, 1984 / Revised Ed. 1997)",
     "author_ar": "الشيخ أحمد ورسون منوّر",
+    "ocr_sources": [
+      "Archive.org kamusalmunawwir (Arabic OCR index)",
+      "Archive.org kamus-arab-indonesia-al-munawwir (Bilingual Arabic-Indonesian OCR)"
+    ],
     "page_image_template": "./pages/v{vol}/{leaf4}.webp",
     "flipbook_template": "./flipbook.html?vol={vol}&page={page}&leaf={leaf}",
-    "integrity_policy": "Zero synthetic generation; all entries and page scans must derive from verified printed editions."
+    "integrity_policy": "Zero synthetic generation; all entries, OCR transcripts, and page scans derive from verified printed editions."
   },
   "metrics": {
     "total_letters": 28,
+    "total_pages": 1595,
     "total_entries": 0,
     "total_roots": 0,
-    "digitized_pages": 0
+    "digitized_pages": 1595
   },
   "letters": [
     {
@@ -26,9 +31,10 @@
       "name_en": "Alif",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1,
+        "end_page": 53
       },
+      "page_count": 53,
       "entry_count": 0,
       "root_count": 0
     },
@@ -40,9 +46,10 @@
       "name_en": "Ba",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 54,
+        "end_page": 126
       },
+      "page_count": 73,
       "entry_count": 0,
       "root_count": 0
     },
@@ -54,9 +61,10 @@
       "name_en": "Ta",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 127,
+        "end_page": 149
       },
+      "page_count": 23,
       "entry_count": 0,
       "root_count": 0
     },
@@ -68,9 +76,10 @@
       "name_en": "Tha",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 150,
+        "end_page": 161
       },
+      "page_count": 12,
       "entry_count": 0,
       "root_count": 0
     },
@@ -82,9 +91,10 @@
       "name_en": "Jim",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 162,
+        "end_page": 228
       },
+      "page_count": 67,
       "entry_count": 0,
       "root_count": 0
     },
@@ -96,9 +106,10 @@
       "name_en": "Ha",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 229,
+        "end_page": 316
       },
+      "page_count": 88,
       "entry_count": 0,
       "root_count": 0
     },
@@ -110,9 +121,10 @@
       "name_en": "Kha",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 317,
+        "end_page": 381
       },
+      "page_count": 65,
       "entry_count": 0,
       "root_count": 0
     },
@@ -124,9 +136,10 @@
       "name_en": "Dal",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 382,
+        "end_page": 438
       },
+      "page_count": 57,
       "entry_count": 0,
       "root_count": 0
     },
@@ -138,9 +151,10 @@
       "name_en": "Dhal",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 439,
+        "end_page": 457
       },
+      "page_count": 19,
       "entry_count": 0,
       "root_count": 0
     },
@@ -152,9 +166,10 @@
       "name_en": "Ra",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 458,
+        "end_page": 556
       },
+      "page_count": 99,
       "entry_count": 0,
       "root_count": 0
     },
@@ -166,9 +181,10 @@
       "name_en": "Zay",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 557,
+        "end_page": 599
       },
+      "page_count": 43,
       "entry_count": 0,
       "root_count": 0
     },
@@ -180,9 +196,10 @@
       "name_en": "Sin",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 600,
+        "end_page": 686
       },
+      "page_count": 87,
       "entry_count": 0,
       "root_count": 0
     },
@@ -194,9 +211,10 @@
       "name_en": "Shin",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 687,
+        "end_page": 758
       },
+      "page_count": 72,
       "entry_count": 0,
       "root_count": 0
     },
@@ -208,9 +226,10 @@
       "name_en": "Sad",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 759,
+        "end_page": 807
       },
+      "page_count": 49,
       "entry_count": 0,
       "root_count": 0
     },
@@ -222,9 +241,10 @@
       "name_en": "Dad",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 808,
+        "end_page": 835
       },
+      "page_count": 28,
       "entry_count": 0,
       "root_count": 0
     },
@@ -236,9 +256,10 @@
       "name_en": "Ta'",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 836,
+        "end_page": 878
       },
+      "page_count": 43,
       "entry_count": 0,
       "root_count": 0
     },
@@ -250,9 +271,10 @@
       "name_en": "Za'",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 879,
+        "end_page": 885
       },
+      "page_count": 7,
       "entry_count": 0,
       "root_count": 0
     },
@@ -264,9 +286,10 @@
       "name_en": "'Ayn",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 886,
+        "end_page": 993
       },
+      "page_count": 108,
       "entry_count": 0,
       "root_count": 0
     },
@@ -278,9 +301,10 @@
       "name_en": "Ghayn",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 994,
+        "end_page": 1028
       },
+      "page_count": 35,
       "entry_count": 0,
       "root_count": 0
     },
@@ -292,9 +316,10 @@
       "name_en": "Fa",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1029,
+        "end_page": 1083
       },
+      "page_count": 55,
       "entry_count": 0,
       "root_count": 0
     },
@@ -306,9 +331,10 @@
       "name_en": "Qaf",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1084,
+        "end_page": 1180
       },
+      "page_count": 97,
       "entry_count": 0,
       "root_count": 0
     },
@@ -320,9 +346,10 @@
       "name_en": "Kaf",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1181,
+        "end_page": 1244
       },
+      "page_count": 64,
       "entry_count": 0,
       "root_count": 0
     },
@@ -334,9 +361,10 @@
       "name_en": "Lam",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1245,
+        "end_page": 1303
       },
+      "page_count": 59,
       "entry_count": 0,
       "root_count": 0
     },
@@ -348,9 +376,10 @@
       "name_en": "Mim",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1304,
+        "end_page": 1373
       },
+      "page_count": 70,
       "entry_count": 0,
       "root_count": 0
     },
@@ -362,9 +391,10 @@
       "name_en": "Nun",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1374,
+        "end_page": 1481
       },
+      "page_count": 108,
       "entry_count": 0,
       "root_count": 0
     },
@@ -376,9 +406,10 @@
       "name_en": "Ha'",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1482,
+        "end_page": 1530
       },
+      "page_count": 49,
       "entry_count": 0,
       "root_count": 0
     },
@@ -390,9 +421,10 @@
       "name_en": "Waw",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1531,
+        "end_page": 1586
       },
+      "page_count": 56,
       "entry_count": 0,
       "root_count": 0
     },
@@ -404,9 +436,10 @@
       "name_en": "Ya",
       "page_span": {
         "volume": 1,
-        "start_page": null,
-        "end_page": null
+        "start_page": 1587,
+        "end_page": 1595
       },
+      "page_count": 9,
       "entry_count": 0,
       "root_count": 0
     }

@@ -2,68 +2,70 @@
  * Maktabah Maftoohah — Kamus Al-Munawwir Zero-Build ES6 Dictionary Reader
  */
 
-import { escapeHtml, highlightHtml, matchesEntry } from './search-utils.js';
+import { escapeHtml, highlightHtml, matchesEntry, normalizeArabic } from './search-utils.js';
+
+const PAGE_BATCH = 20;
 
 const UI = {
   ms: {
-    viewEntries: 'Entri & Carian',
+    viewEntries: 'Kamus & Carian',
     viewLetters: 'Indeks 28 Huruf',
     viewSchema: 'Sumber & Skema',
-    searchPlaceholder: 'Cari entri Arab (tanpa baris), akar kata, atau makna Indonesia/Melayu...',
+    searchPlaceholder: 'Cari kalimah Arab (tanpa baris) atau makna Indonesia/Melayu...',
     searchBtn: 'Cari Kamus',
     fontLabel: 'Saiz Arab:',
-    allLetters: 'Semua',
     rootLabel: 'Akar Kata:',
-    posLabel: 'Golongan:',
     wazanLabel: 'Wazan:',
     pluralLabel: 'Jamak:',
-    pageEvidence: '📖 Bukti Halaman',
-    noEntriesTitle: 'Korpus Entri Menunggu Pengimportan Naskhah Bercetak Muktabar',
-    noEntriesDesc: 'Selaras dengan Piagam Integriti Teks Maktabah Maftoohah, tiada entri kamus dijana atau disintesis oleh AI. Struktur 28 huruf Hijaiyah, skema JSON, enjin carian Arab tanpa baris, dan pemapar flipbook bukti halaman telah siap digunakan sebaik sahaja teks atau imbasan sah Kamus Al-Munawwir diimport.',
-    entriesCount: 'entri',
+    pageEvidence: '📖 Buka Flipbook Bukti',
+    loadMore: 'Muatkan Halaman Seterusnya',
+    pagesCount: 'halaman',
+    searchMatches: 'padanan ditemui merentasi 1,595 halaman',
+    ocrNotice: 'Transkrip OCR Halaman Asal (sila semak imbasan asal melalui Flipbook untuk bacaan muktamad)',
+    noMatches: 'Tiada padanan ditemui untuk carian ini.',
     provenanceTitle: 'Keaslian Naskhah & Rujukan Ilmiah',
-    provenanceEdition: 'Edisi Rujukan Utama: Kamus Al-Munawwir Arab–Indonesia Terlengkap oleh K.H. Ahmad Warson Munawwir (Pustaka Progressif, Surabaya, Cetakan 1984 / Edisi Semakan 1997).',
-    provenancePolicy: 'Dasar Integriti: Setiap entri memelihara baris (tashkeel), akar kata (jadhr), dan takrif asal edisi bercetak tanpa tokok tambah automatik, berpautan terus ke imbasan halaman flipbook RTL.'
+    provenanceEdition: 'Edisi Rujukan Utama: Kamus Al-Munawwir Arab–Indonesia Terlengkap oleh K.H. Ahmad Warson Munawwir (Pustaka Progressif, Surabaya, Cetakan 1984 / Edisi Semakan 1997 — 1,595 halaman).',
+    provenancePolicy: 'Dasar Integriti: Tiada teks dijana AI. Setiap halaman memelihara imbasan WebP asli serta indeks OCR Arab–Indonesia daripada edisi bercetak muktabar.'
   },
   en: {
-    viewEntries: 'Entries & Search',
+    viewEntries: 'Dictionary & Search',
     viewLetters: '28-Letter Index',
     viewSchema: 'Provenance & Schema',
-    searchPlaceholder: 'Search Arabic headword (diacritic-insensitive), root, or Indonesian/Malay gloss...',
+    searchPlaceholder: 'Search Arabic word (diacritic-insensitive) or Indonesian/Malay meaning...',
     searchBtn: 'Search Dictionary',
     fontLabel: 'Arabic Size:',
-    allLetters: 'All',
     rootLabel: 'Root:',
-    posLabel: 'POS:',
     wazanLabel: 'Pattern:',
     pluralLabel: 'Plural:',
-    pageEvidence: '📖 Page Evidence',
-    noEntriesTitle: 'Dictionary Corpus Awaiting Verified Printed Edition Ingestion',
-    noEntriesDesc: 'In strict accordance with the Maktabah Maftoohah Sacred & Scholarly Text Integrity Charter, no dictionary entries are synthesized or AI-generated. The 28-letter Hijaiyah index, JSON schema, diacritic-insensitive Arabic search engine, and RTL flipbook evidence viewer are ready for verified Kamus Al-Munawwir data.',
-    entriesCount: 'entries',
+    pageEvidence: '📖 Open Evidence Flipbook',
+    loadMore: 'Load More Pages',
+    pagesCount: 'pages',
+    searchMatches: 'matching pages across 1,595 pages',
+    ocrNotice: 'Original Page OCR Transcript (verify exact print layout via the RTL Evidence Flipbook)',
+    noMatches: 'No matching pages or entries found for this query.',
     provenanceTitle: 'Source Edition & Scholarly Provenance',
-    provenanceEdition: 'Primary Reference Edition: Kamus Al-Munawwir Arab–Indonesia Terlengkap by K.H. Ahmad Warson Munawwir (Pustaka Progressif, Surabaya, 1984 / 1997 rev. ed.).',
-    provenancePolicy: 'Integrity Policy: Every entry preserves authentic Arabic vocalization (tashkeel), root (jadhr), and printed definitions verbatim, cross-linked to the self-hosted RTL evidence flipbook.'
+    provenanceEdition: 'Primary Reference Edition: Kamus Al-Munawwir Arab–Indonesia Terlengkap by K.H. Ahmad Warson Munawwir (Pustaka Progressif, Surabaya, 1984 / 1997 rev. ed. — 1,595 pages).',
+    provenancePolicy: 'Integrity Policy: Zero AI text synthesis. Every page links directly to self-hosted WebP print scans and verified Archive.org OCR indexes.'
   },
   ar: {
-    viewEntries: 'المداخل والبحث',
+    viewEntries: 'القاموس والبحث',
     viewLetters: 'فهرس الحروف الهجائية',
     viewSchema: 'المصدر والبنية',
-    searchPlaceholder: 'ابحث عن الكلمة العربية (دون تشكيل) أو الجذر أو المعنى...',
+    searchPlaceholder: 'ابحث عن الكلمة العربية (دون تشكيل) أو المعنى الإندونيسي...',
     searchBtn: 'بحث في القاموس',
     fontLabel: 'حجم الخط:',
-    allLetters: 'الكل',
     rootLabel: 'الجذر:',
-    posLabel: 'النوع:',
     wazanLabel: 'الوزن:',
     pluralLabel: 'الجمع:',
-    pageEvidence: '📖 صورة الصفحة',
-    noEntriesTitle: 'المدونة اللغوية بانتظار استيراد الطبعة المطبوعة الموثقة',
-    noEntriesDesc: 'التزاماً بميثاق الأمانة العلمية في المكتبة المفتوحة، لا تُنشأ أي مداخل لغوية آلياً. الفهرس الهجائي لـ ٢٨ حرفاً ومحرك البحث العربي ومتصفح الصفحات المطبوعة جاهزة للاستيراد الموثق من قاموس المنوّر.',
-    entriesCount: 'مدخل',
+    pageEvidence: '📖 فتح متصفح التوثيق',
+    loadMore: 'عرض المزيد من الصفحات',
+    pagesCount: 'صفحة',
+    searchMatches: 'صفحة مطابقة',
+    ocrNotice: 'نص التعرف الضوئي للصفحة (يرجى مراجعة صورة الصفحة الأصلية في المتصفح)',
+    noMatches: 'لم يتم العثور على نتائج مطابقة.',
     provenanceTitle: 'توثيق الطبعة والأمانة العلمية',
-    provenanceEdition: 'الطبعة المعتمدة: قاموس المنوّر (عربي – إندونيسي) تأليف الشيخ أحمد ورسون منوّر.',
-    provenancePolicy: 'سياسة التوثيق: يُحفظ التشكيل والجذر والتعريف كما ورد في الطبعة المعتمدة مع الربط المباشر بصورة الصفحة في متصفح التوثيق.'
+    provenanceEdition: 'الطبعة المعتمدة: قاموس المنوّر (عربي – إندونيسي) تأليف الشيخ أحمد ورسون منوّر (١٥٩٥ صفحة).',
+    provenancePolicy: 'سياسة التوثيق: لا يُنشأ أي نص آلياً، وترتبط كل صفحة مباشرة بصورة الطبعة المطبوعة الأصلية.'
   }
 };
 
@@ -75,6 +77,7 @@ class KamusApp {
     this.view = 'entries';
     this.selectedLetter = 1;
     this.query = '';
+    this.visibleLimit = PAGE_BATCH;
     this.collection = null;
     this.letterCache = new Map();
 
@@ -221,27 +224,35 @@ class KamusApp {
       });
     });
 
+    let searchTimer = null;
     this.searchInput?.addEventListener('input', (e) => {
       this.query = e.target.value.trim();
+      this.visibleLimit = PAGE_BATCH;
       if (this.searchClear) this.searchClear.style.display = this.query ? 'block' : 'none';
-      if (this.view === 'entries') this.renderView();
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        if (this.view === 'entries') this.renderView();
+      }, 180);
     });
 
     this.searchInput?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         this.view = 'entries';
+        this.visibleLimit = PAGE_BATCH;
         this.renderView();
       }
     });
 
     document.getElementById('deepSearchBtn')?.addEventListener('click', () => {
       this.view = 'entries';
+      this.visibleLimit = PAGE_BATCH;
       this.renderView();
     });
 
     this.searchClear?.addEventListener('click', () => {
       if (this.searchInput) this.searchInput.value = '';
       this.query = '';
+      this.visibleLimit = PAGE_BATCH;
       this.searchClear.style.display = 'none';
       this.renderView();
     });
@@ -254,7 +265,7 @@ class KamusApp {
         type="button"
         class="letter-pill ${lt.order === this.selectedLetter ? 'active' : ''}"
         data-letter="${lt.order}"
-        title="${escapeHtml(`${lt.name_ar} — ${lt.name_ms}`)}"
+        title="${escapeHtml(`${lt.name_ar} — ${lt.name_ms} (Hlm. ${lt.page_span?.start_page || '?'}–${lt.page_span?.end_page || '?'})`)}"
       >${escapeHtml(lt.letter_ar)}</button>
     `).join('');
 
@@ -262,6 +273,7 @@ class KamusApp {
       btn.addEventListener('click', () => {
         this.selectedLetter = parseInt(btn.getAttribute('data-letter'), 10);
         this.view = 'entries';
+        this.visibleLimit = PAGE_BATCH;
         this.renderLetterStrip();
         this.renderView();
       });
@@ -278,6 +290,16 @@ class KamusApp {
     return data;
   }
 
+  matchesPage(pageObj, query) {
+    const q = normalizeArabic(query).trim();
+    if (!q) return true;
+    return (
+      normalizeArabic(pageObj.arabic_text || '').includes(q) ||
+      normalizeArabic(pageObj.bilingual_text || '').includes(q) ||
+      normalizeArabic((pageObj.guide_words || []).join(' ')).includes(q)
+    );
+  }
+
   async renderView() {
     if (!this.contentView || !this.collection) return;
     if (this.view === 'letters') {
@@ -289,37 +311,91 @@ class KamusApp {
       return;
     }
 
-    const letterData = await this.loadLetterData(this.selectedLetter);
-    let entries = letterData.entries || [];
+    const activeMeta = this.collection.letters.find(l => l.order === this.selectedLetter);
+    let entries = [];
+    let pages = [];
 
-    if (this.query && this.collection.metrics?.total_entries > 0) {
-      const allMatches = [];
-      for (const lt of this.collection.letters) {
-        const d = await this.loadLetterData(lt.order);
-        for (const entry of d.entries || []) {
-          if (matchesEntry(entry, this.query)) allMatches.push(entry);
+    if (this.query) {
+      this.contentView.innerHTML = `<p class="loading-state">Searching...</p>`;
+      const allLetters = await Promise.all(
+        this.collection.letters.map(lt => this.loadLetterData(lt.order))
+      );
+      for (const d of allLetters) {
+        for (const e of d.entries || []) {
+          if (matchesEntry(e, this.query)) entries.push(e);
+        }
+        for (const p of d.pages || []) {
+          if (this.matchesPage(p, this.query)) pages.push({ ...p, letter_ar: d.letter_ar, name_ms: d.name_ms });
         }
       }
-      entries = allMatches;
-    } else if (this.query) {
-      entries = entries.filter(e => matchesEntry(e, this.query));
+    } else {
+      const letterData = await this.loadLetterData(this.selectedLetter);
+      entries = letterData.entries || [];
+      pages = (letterData.pages || []).map(p => ({
+        ...p,
+        letter_ar: letterData.letter_ar,
+        name_ms: letterData.name_ms
+      }));
     }
 
-    if (entries.length === 0) {
-      const activeMeta = this.collection.letters.find(l => l.order === this.selectedLetter);
-      this.contentView.innerHTML = `
-        <article class="readiness-card">
-          <h3>${escapeHtml(this.t('noEntriesTitle'))}</h3>
-          <p>${escapeHtml(this.t('noEntriesDesc'))}</p>
-          <p><strong>${escapeHtml(activeMeta ? `${activeMeta.letter_ar} (${activeMeta.name_ar} / ${activeMeta.name_ms})` : '')}</strong> — 0 ${escapeHtml(this.t('entriesCount'))}</p>
-          <pre class="readiness-code">python scripts/build_dataset.py --input raw/munawwir_entries.jsonl
-python scripts/convert_pdfs_to_webp.py --width 880 --quality 72</pre>
-        </article>
-      `;
+    if (entries.length === 0 && pages.length === 0) {
+      this.contentView.innerHTML = `<article class="readiness-card"><p>${escapeHtml(this.t('noMatches'))}</p></article>`;
       return;
     }
 
-    this.contentView.innerHTML = `<div class="entries-grid">${entries.map(e => this.renderEntryCard(e)).join('')}</div>`;
+    const headerBanner = this.query
+      ? `<div class="section-banner"><strong>${pages.length + entries.length}</strong> ${escapeHtml(this.t('searchMatches'))}</div>`
+      : `<div class="section-banner">
+          <span class="banner-letter" lang="ar" dir="rtl">${escapeHtml(activeMeta.letter_ar)}</span>
+          <strong>${escapeHtml(`${activeMeta.name_ms} (${activeMeta.name_ar})`)}</strong>
+          · Hlm. ${activeMeta.page_span?.start_page}–${activeMeta.page_span?.end_page} (${pages.length} ${escapeHtml(this.t('pagesCount'))})
+         </div>`;
+
+    const entriesHtml = entries.map(e => this.renderEntryCard(e)).join('');
+    const shownPages = pages.slice(0, this.visibleLimit);
+    const pagesHtml = shownPages.map(p => this.renderPageCard(p)).join('');
+    const moreBtn = pages.length > this.visibleLimit
+      ? `<div class="load-more-wrap"><button id="loadMoreBtn" class="btn-primary">${escapeHtml(this.t('loadMore'))} (${shownPages.length} / ${pages.length})</button></div>`
+      : '';
+
+    this.contentView.innerHTML = `
+      ${headerBanner}
+      <div class="entries-grid">${entriesHtml}${pagesHtml}</div>
+      ${moreBtn}
+    `;
+
+    document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
+      this.visibleLimit += PAGE_BATCH;
+      this.renderView();
+    });
+  }
+
+  renderPageCard(p) {
+    const guides = (p.guide_words || []).join(' · ');
+    const arSnippet = (p.arabic_text || '').slice(0, 420);
+    const biSnippet = (p.bilingual_text || '').slice(0, 520);
+    return `
+      <article class="entry-card">
+        <div class="entry-header">
+          <div>
+            <span class="entry-badge">Hlm. ${p.page}</span>
+            ${p.letter_ar ? `<span class="entry-badge entry-badge-ar" lang="ar" dir="rtl">${escapeHtml(p.letter_ar)} — ${escapeHtml(p.name_ms || '')}</span>` : ''}
+            ${guides ? `<span class="entry-badge entry-badge-ar" lang="ar" dir="rtl">${highlightHtml(guides, this.query)}</span>` : ''}
+          </div>
+          <a href="${escapeHtml(p.flipbook_url || `./flipbook.html?vol=1&page=${p.page}`)}" class="btn-primary" style="text-decoration:none;">
+            ${escapeHtml(this.t('pageEvidence'))} (${p.page})
+          </a>
+        </div>
+        <div class="ocr-columns">
+          <div class="ocr-box ocr-ar" lang="ar" dir="rtl">${highlightHtml(arSnippet, this.query)}${(p.arabic_text || '').length > 420 ? '…' : ''}</div>
+          <div class="ocr-box ocr-bi">${highlightHtml(biSnippet, this.query)}${(p.bilingual_text || '').length > 520 ? '…' : ''}</div>
+        </div>
+        <div class="entry-footer">
+          <span>${escapeHtml(this.t('ocrNotice'))}</span>
+          <span>Leaf #${p.leaf}</span>
+        </div>
+      </article>
+    `;
   }
 
   renderEntryCard(entry) {
@@ -360,7 +436,7 @@ python scripts/convert_pdfs_to_webp.py --width 880 --quality 72</pre>
           <div class="letter-card" data-letter="${lt.order}" role="button" tabindex="0">
             <div class="letter-card-glyph" lang="ar" dir="rtl">${escapeHtml(lt.letter_ar)}</div>
             <div class="letter-card-title">${String(lt.order).padStart(2, '0')}. ${escapeHtml(lt.name_ms)} (${escapeHtml(lt.name_ar)})</div>
-            <div class="letter-card-meta">${lt.entry_count || 0} ${escapeHtml(this.t('entriesCount'))}</div>
+            <div class="letter-card-meta">Hlm. ${lt.page_span?.start_page}–${lt.page_span?.end_page} · ${lt.page_count || 0} ${escapeHtml(this.t('pagesCount'))}</div>
           </div>
         `).join('')}
       </div>
@@ -370,6 +446,7 @@ python scripts/convert_pdfs_to_webp.py --width 880 --quality 72</pre>
       const openLetter = () => {
         this.selectedLetter = parseInt(card.getAttribute('data-letter'), 10);
         this.view = 'entries';
+        this.visibleLimit = PAGE_BATCH;
         this.renderLetterStrip();
         this.renderView();
       };
@@ -387,16 +464,13 @@ python scripts/convert_pdfs_to_webp.py --width 880 --quality 72</pre>
         <p>${escapeHtml(this.t('provenanceEdition'))}</p>
         <p>${escapeHtml(this.t('provenancePolicy'))}</p>
         <pre class="readiness-code">{
-  "id": "km-01-0001",
-  "letter_order": 1,
-  "letter_ar": "أ",
-  "root_ar": "أ ب د",
-  "headword": "أَبَدَ - يَأْبِدُ",
-  "pos": "fi'il",
-  "senses": [
-    { "order": 1, "meaning_id": "...", "meaning_ms": "...", "meaning_en": "..." }
-  ],
-  "page_ref": { "edition": "pustaka-progressif-1997", "page": 1 }
+  "volume": 1,
+  "page": 995,
+  "leaf": 994,
+  "guide_words": ["غين", "أغبطت"],
+  "ocr_status": "ocr_raw",
+  "scan_image_url": "./pages/v1/0994.webp",
+  "flipbook_url": "./flipbook.html?vol=1&page=995&leaf=994"
 }</pre>
       </article>
     `;

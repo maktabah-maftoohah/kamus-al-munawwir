@@ -13,11 +13,11 @@
       "volumes": {
         "1": {
           "volume": 1,
-          "total_leaves": 0,
+          "total_leaves": 1595,
           "page_offset": 0,
           "dir": "./pages/v1",
-          "total_mb": 0,
-          "status": "awaiting_pdf"
+          "total_mb": 113.16,
+          "status": "ready"
         }
       }
     }
@@ -25,11 +25,11 @@
   "volumes": {
     "1": {
       "volume": 1,
-      "total_leaves": 0,
+      "total_leaves": 1595,
       "page_offset": 0,
       "dir": "./pages/v1",
-      "total_mb": 0,
-      "status": "awaiting_pdf"
+      "total_mb": 113.16,
+      "status": "ready"
     }
   }
 }
