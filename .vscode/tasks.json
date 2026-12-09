@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Launch Kamus Al-Munawwir",
+      "type": "shell",
+      "command": "python scripts/serve.py --port 8000",
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Verify Kamus Al-Munawwir",
+      "type": "shell",
+      "command": "python scripts/verify_project.py && python scripts/verify_data_integrity.py && node --test tests/search-utils.test.mjs",
+      "problemMatcher": [],
+      "group": "test"
+    }
+  ]
+}

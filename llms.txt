@@ -1,0 +1,41 @@
+# Maktabah Maftoohah — Kamus Al-Munawwir (قاموس المنوّر)
+> Author: K.H. Ahmad Warson Munawwir (1934–2013 CE)
+> Edition: Kamus Al-Munawwir Arab–Indonesia Terlengkap (Pustaka Progressif, Surabaya, 1984 / 1997)
+> Scope: 28 Hijaiyah letter sections (أ–ي), zero-build offline dictionary + RTL Evidence Flipbook
+
+## Hijaiyah Letter Sections
+- [Huruf Alif (أ — الألف)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/1/): 0 entries
+- [Huruf Ba (ب — الباء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/2/): 0 entries
+- [Huruf Ta (ت — التاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/3/): 0 entries
+- [Huruf Tha (ث — الثاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/4/): 0 entries
+- [Huruf Jim (ج — الجيم)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/5/): 0 entries
+- [Huruf Ha (ح — الحاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/6/): 0 entries
+- [Huruf Kha (خ — الخاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/7/): 0 entries
+- [Huruf Dal (د — الدال)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/8/): 0 entries
+- [Huruf Dhal (ذ — الذال)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/9/): 0 entries
+- [Huruf Ra (ر — الراء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/10/): 0 entries
+- [Huruf Zay (ز — الزاي)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/11/): 0 entries
+- [Huruf Sin (س — السين)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/12/): 0 entries
+- [Huruf Syin (ش — الشين)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/13/): 0 entries
+- [Huruf Sad (ص — الصاد)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/14/): 0 entries
+- [Huruf Dad (ض — الضاد)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/15/): 0 entries
+- [Huruf Ta' (ط — الطاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/16/): 0 entries
+- [Huruf Za' (ظ — الظاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/17/): 0 entries
+- [Huruf 'Ayn (ع — العين)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/18/): 0 entries
+- [Huruf Ghayn (غ — الغين)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/19/): 0 entries
+- [Huruf Fa (ف — الفاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/20/): 0 entries
+- [Huruf Qaf (ق — القاف)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/21/): 0 entries
+- [Huruf Kaf (ك — الكاف)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/22/): 0 entries
+- [Huruf Lam (ل — اللام)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/23/): 0 entries
+- [Huruf Mim (م — الميم)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/24/): 0 entries
+- [Huruf Nun (ن — النون)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/25/): 0 entries
+- [Huruf Ha' (ه — الهاء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/26/): 0 entries
+- [Huruf Waw (و — الواو)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/27/): 0 entries
+- [Huruf Ya (ي — الياء)](https://maktabah-maftoohah.github.io/kamus-al-munawwir/huruf/28/): 0 entries
+
+## Machine Endpoints
+- Collection Metadata: https://maktabah-maftoohah.github.io/kamus-al-munawwir/data/collection.json
+- Search Index: https://maktabah-maftoohah.github.io/kamus-al-munawwir/data/search-index.json
+- Flipbook Manifest: https://maktabah-maftoohah.github.io/kamus-al-munawwir/data/flipbook-manifest.json
+- RTL Evidence Flipbook: https://maktabah-maftoohah.github.io/kamus-al-munawwir/flipbook.html
+- Sitemap: https://maktabah-maftoohah.github.io/kamus-al-munawwir/sitemap.xml

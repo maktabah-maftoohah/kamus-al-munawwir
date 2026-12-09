@@ -5,11 +5,17 @@ Thumbs.db
 .idea/
 .vscode/*
 !.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
 
 # Node & Python caches
 node_modules/
 __pycache__/
 *.pyc
+
+# Raw source PDFs & ingestion inputs (commit WebP scans and canonical JSON only)
+pdf/
+raw/
 
 # Local scratch
 scratch/

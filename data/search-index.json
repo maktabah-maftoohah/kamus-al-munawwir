@@ -1,0 +1,400 @@
+{
+  "collection": "kamus-al-munawwir",
+  "total_letters": 28,
+  "total_entries": 0,
+  "letters": [
+    {
+      "order": 1,
+      "letter_ar": "أ",
+      "name_ar": "الألف",
+      "name_ms": "Alif",
+      "name_en": "Alif",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 2,
+      "letter_ar": "ب",
+      "name_ar": "الباء",
+      "name_ms": "Ba",
+      "name_en": "Ba",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 3,
+      "letter_ar": "ت",
+      "name_ar": "التاء",
+      "name_ms": "Ta",
+      "name_en": "Ta",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 4,
+      "letter_ar": "ث",
+      "name_ar": "الثاء",
+      "name_ms": "Tha",
+      "name_en": "Tha",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 5,
+      "letter_ar": "ج",
+      "name_ar": "الجيم",
+      "name_ms": "Jim",
+      "name_en": "Jim",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 6,
+      "letter_ar": "ح",
+      "name_ar": "الحاء",
+      "name_ms": "Ha",
+      "name_en": "Ha",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 7,
+      "letter_ar": "خ",
+      "name_ar": "الخاء",
+      "name_ms": "Kha",
+      "name_en": "Kha",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 8,
+      "letter_ar": "د",
+      "name_ar": "الدال",
+      "name_ms": "Dal",
+      "name_en": "Dal",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 9,
+      "letter_ar": "ذ",
+      "name_ar": "الذال",
+      "name_ms": "Dhal",
+      "name_en": "Dhal",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 10,
+      "letter_ar": "ر",
+      "name_ar": "الراء",
+      "name_ms": "Ra",
+      "name_en": "Ra",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 11,
+      "letter_ar": "ز",
+      "name_ar": "الزاي",
+      "name_ms": "Zay",
+      "name_en": "Zay",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 12,
+      "letter_ar": "س",
+      "name_ar": "السين",
+      "name_ms": "Sin",
+      "name_en": "Sin",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 13,
+      "letter_ar": "ش",
+      "name_ar": "الشين",
+      "name_ms": "Syin",
+      "name_en": "Shin",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 14,
+      "letter_ar": "ص",
+      "name_ar": "الصاد",
+      "name_ms": "Sad",
+      "name_en": "Sad",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 15,
+      "letter_ar": "ض",
+      "name_ar": "الضاد",
+      "name_ms": "Dad",
+      "name_en": "Dad",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 16,
+      "letter_ar": "ط",
+      "name_ar": "الطاء",
+      "name_ms": "Ta'",
+      "name_en": "Ta'",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 17,
+      "letter_ar": "ظ",
+      "name_ar": "الظاء",
+      "name_ms": "Za'",
+      "name_en": "Za'",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 18,
+      "letter_ar": "ع",
+      "name_ar": "العين",
+      "name_ms": "'Ayn",
+      "name_en": "'Ayn",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 19,
+      "letter_ar": "غ",
+      "name_ar": "الغين",
+      "name_ms": "Ghayn",
+      "name_en": "Ghayn",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 20,
+      "letter_ar": "ف",
+      "name_ar": "الفاء",
+      "name_ms": "Fa",
+      "name_en": "Fa",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 21,
+      "letter_ar": "ق",
+      "name_ar": "القاف",
+      "name_ms": "Qaf",
+      "name_en": "Qaf",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 22,
+      "letter_ar": "ك",
+      "name_ar": "الكاف",
+      "name_ms": "Kaf",
+      "name_en": "Kaf",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 23,
+      "letter_ar": "ل",
+      "name_ar": "اللام",
+      "name_ms": "Lam",
+      "name_en": "Lam",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 24,
+      "letter_ar": "م",
+      "name_ar": "الميم",
+      "name_ms": "Mim",
+      "name_en": "Mim",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 25,
+      "letter_ar": "ن",
+      "name_ar": "النون",
+      "name_ms": "Nun",
+      "name_en": "Nun",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 26,
+      "letter_ar": "ه",
+      "name_ar": "الهاء",
+      "name_ms": "Ha'",
+      "name_en": "Ha'",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 27,
+      "letter_ar": "و",
+      "name_ar": "الواو",
+      "name_ms": "Waw",
+      "name_en": "Waw",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    },
+    {
+      "order": 28,
+      "letter_ar": "ي",
+      "name_ar": "الياء",
+      "name_ms": "Ya",
+      "name_en": "Ya",
+      "page_span": {
+        "volume": 1,
+        "start_page": null,
+        "end_page": null
+      },
+      "entry_count": 0,
+      "root_count": 0
+    }
+  ],
+  "entries": []
+}

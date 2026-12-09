@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Maktabah Maftoohah — Kamus Al-Munawwir</title>
-  <meta name="description" content="Maktabah Maftoohah — Kamus Al-Munawwir (قاموس المنوّر) — Zero-Build Digital Islamic Heritage Library.">
+  <meta name="description" content="Kamus Al-Munawwir Arab–Indonesia Terlengkap (قاموس المنوّر) karya K.H. Ahmad Warson Munawwir — Kamus digital sifar-bina mengikut 28 huruf Hijaiyah, carian Arab tanpa baris, sokongan Bahasa Melayu & Inggeris, dan pemapar flipbook bukti digital.">
   <link rel="canonical" href="https://maktabah-maftoohah.github.io/kamus-al-munawwir/">
 
   <!-- Multilingual Alternates -->
@@ -14,20 +14,30 @@
   <link rel="alternate" hreflang="x-default" href="https://maktabah-maftoohah.github.io/kamus-al-munawwir/">
 
   <!-- Open Graph & Social Cards -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Maktabah Maftoohah — Kamus Al-Munawwir">
-  <meta property="og:title" content="Maktabah Maftoohah — Kamus Al-Munawwir">
-  <meta property="og:description" content="Maktabah Maftoohah — Kamus Al-Munawwir (قاموس المنوّر) — Zero-Build Digital Islamic Heritage Library.">
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="Maktabah Maftoohah">
+  <meta property="og:title" content="Kamus Al-Munawwir (قاموس المنوّر) — Arab–Indonesia / Melayu">
+  <meta property="og:description" content="Kamus Al-Munawwir Arab–Indonesia Terlengkap karya K.H. Ahmad Warson Munawwir dalam seni bina zero-build luar talian lengkap dengan pemapar flipbook bukti halaman.">
   <meta property="og:url" content="https://maktabah-maftoohah.github.io/kamus-al-munawwir/">
+  <meta property="og:image" content="https://maktabah-maftoohah.github.io/kamus-al-munawwir/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <!-- Structured Data JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Book",
-    "name": "Maktabah Maftoohah — Kamus Al-Munawwir",
+    "name": "Kamus Al-Munawwir (Arab–Indonesia Terlengkap)",
+    "alternateName": "قاموس المنوّر",
     "url": "https://maktabah-maftoohah.github.io/kamus-al-munawwir/",
-    "inLanguage": ["ar", "ms", "en"],
+    "inLanguage": ["ar", "id", "ms", "en"],
+    "bookEdition": "Kamus Al-Munawwir Arab–Indonesia Terlengkap (Pustaka Progressif, Surabaya, 1984 / 1997)",
+    "author": {
+      "@type": "Person",
+      "name": "K.H. Ahmad Warson Munawwir",
+      "alternateName": "أحمد ورسون منوّر"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Maktabah Maftoohah",
@@ -36,42 +46,112 @@
   }
   </script>
 
-  <!-- Google Fonts: Amiri, Scheherazade New, and Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="./css/main.css">
+  <link rel="search" type="application/opensearchdescription+xml" title="Kamus Al-Munawwir" href="./opensearch.xml">
+  <link rel="stylesheet" href="./css/fonts.css?v=1">
+  <link rel="stylesheet" href="./css/main.css?v=1">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#064e3b">
 </head>
 <body>
   <header class="app-header">
     <div class="header-container">
-      <div class="brand-group">
-        <h1 class="app-title">Maktabah Maftoohah — Kamus Al-Munawwir</h1>
-        <p class="app-title-ar" dir="rtl">قاموس المنوّر</p>
-      </div>
+      <a href="https://maktabah-maftoohah.github.io/" class="brand-link" id="brandLink" title="Ke Portal Maktabah Maftoohah">
+        <img src="./icon.svg" alt="Logo Kamus Al-Munawwir" class="brand-logo">
+        <div class="brand-group">
+          <h1 class="app-title">Kamus Al-Munawwir</h1>
+          <p class="app-title-ar" lang="ar" dir="rtl">قاموس المنوّر</p>
+        </div>
+      </a>
       <div class="header-actions">
-        <button id="themeToggle" class="btn-icon" title="Tukar Tema">🌙</button>
-        <button id="langToggle" class="btn-pill" title="Tukar Bahasa">MY / EN</button>
+        <a href="./flipbook.html" id="headerFlipbookLink" class="btn-pill" style="text-decoration:none;" title="Buka Flipbook Bukti Digital">📖 Flipbook</a>
+        <button id="themeToggle" class="btn-icon" title="Tukar Tema (Gelap / Terang)" aria-label="Tukar Tema">🌙</button>
+        <button id="langToggle" class="btn-pill" title="Tukar Bahasa Paparan (MS / EN / AR)" aria-label="Tukar Bahasa">MS</button>
       </div>
     </div>
   </header>
 
   <main class="app-main">
+    <!-- Hero Section -->
     <section class="hero-section">
-      <p class="hero-desc">Maktabah Maftoohah — Perpustakaan Digital Terbuka</p>
+      <h2 id="heroHeading" class="hero-heading">Kamus Al-Munawwir — Arab–Indonesia / Melayu</h2>
+      <h3 class="hero-heading-ar" lang="ar" dir="rtl">قاموس المنوّر (عربي – إندونيسي / ملايوي)</h3>
+      <p id="heroMeta" class="hero-meta">
+        Kamus Leksikon Arab Klasik &amp; Moden Rujukan Nusantara (28 Bab Huruf Hijaiyah · Susunan Akar Kata).<br>
+        Susunan <strong>K.H. Ahmad Warson Munawwir</strong> (1934–2013 M) — Pondok Pesantren Al-Munawwir Krapyak, Yogyakarta.
+      </p>
+      <div class="meta-badges" id="heroBadges">
+        <span class="badge-tag">28 Huruf Hijaiyah</span>
+        <span class="badge-tag">Susunan Akar Kata (Jadhr)</span>
+        <span class="badge-tag">Arab → Indonesia / Melayu</span>
+        <span class="badge-tag">Flipbook Bukti Digital</span>
+        <span class="badge-tag">Zero-Build Offline PWA</span>
+      </div>
     </section>
-    <section id="contentView" class="content-container">
-      <p class="loading-state">Memuatkan kandungan...</p>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+      <div class="search-row">
+        <div class="search-wrapper">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Cari entri Arab (tanpa baris), akar kata, atau makna Indonesia/Melayu..."
+            autocomplete="off"
+          >
+          <button id="searchClear" class="search-clear" style="display:none;" title="Padam Carian" aria-label="Padam Carian">&times;</button>
+        </div>
+        <button id="deepSearchBtn" class="btn-primary" title="Cari merentasi seluruh 28 huruf Hijaiyah">
+          <span aria-hidden="true">🔎</span> <span class="btn-label">Cari Kamus</span>
+        </button>
+      </div>
+
+      <div class="tabs-bar">
+        <div class="view-toggles" role="tablist" aria-label="Mod Paparan">
+          <button id="viewEntriesBtn" class="btn-pill active" role="tab" aria-selected="true"><span aria-hidden="true">📖</span> <span class="btn-label">Entri &amp; Carian</span></button>
+          <button id="viewLettersBtn" class="btn-pill" role="tab" aria-selected="false"><span aria-hidden="true">🔤</span> <span class="btn-label">Indeks 28 Huruf</span></button>
+          <button id="viewSchemaBtn" class="btn-pill" role="tab" aria-selected="false"><span aria-hidden="true">📜</span> <span class="btn-label">Sumber &amp; Skema</span></button>
+        </div>
+
+        <div class="font-controls">
+          <span id="fontLabel">Saiz Arab:</span>
+          <button id="fontDecBtn" class="btn-icon" title="Kecilkan Saiz Teks Arab" aria-label="Kecilkan Saiz Teks Arab">A-</button>
+          <button id="fontResetBtn" class="btn-icon" title="Set Semula Saiz" aria-label="Set Semula Saiz">A</button>
+          <button id="fontIncBtn" class="btn-icon" title="Besarkan Saiz Teks Arab" aria-label="Besarkan Saiz Teks Arab">A+</button>
+        </div>
+      </div>
+
+      <!-- 28 Hijaiyah Letters Strip -->
+      <nav id="letterStrip" class="letter-strip" aria-label="Navigasi Huruf Hijaiyah" dir="rtl">
+        <!-- Rendered by app.js -->
+      </nav>
+    </div>
+
+    <!-- Main Dynamic Content -->
+    <section id="contentView" class="content-container" aria-live="polite">
+      <p class="loading-state">Memuatkan struktur Kamus Al-Munawwir...</p>
     </section>
+
+    <!-- Provenance & Scholarly Integrity Card -->
+    <aside id="provenanceCard" class="provenance-card">
+      <!-- Rendered by app.js -->
+    </aside>
   </main>
 
   <footer class="app-footer">
-    <p>Maktabah Maftoohah — Zero-Build Open Islamic Heritage</p>
+    <p id="footerText">Maktabah Maftoohah — Kamus Al-Munawwir (Zero-Build Open Islamic Heritage).</p>
+    <div class="footer-links">
+      <a href="https://maktabah-maftoohah.github.io/">Portal Utama</a>
+      <a href="https://maktabah-maftoohah.github.io/al-quran/">Al-Quran</a>
+      <a href="https://maktabah-maftoohah.github.io/korpus-quran/">Korpus Al-Quran</a>
+      <a href="./flipbook.html">Flipbook Bukti Digital</a>
+    </div>
   </footer>
 
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/app.js?v=1"></script>
 </body>
 </html>

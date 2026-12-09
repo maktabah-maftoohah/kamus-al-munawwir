@@ -1,15 +1,26 @@
 {
   "name": "kamus-al-munawwir",
   "version": "1.0.0",
-  "description": "Maktabah Maftoohah — Kamus Al-Munawwir",
+  "description": "Maktabah Maftoohah — Kamus Al-Munawwir (قاموس المنوّر) Arab–Indonesia/Melayu by K.H. Ahmad Warson Munawwir",
   "private": false,
   "type": "module",
   "scripts": {
     "serve": "python scripts/serve.py --port 8000",
-    "verify": "python scripts/verify_project.py && python scripts/verify_data_integrity.py",
+    "build-data": "python scripts/build_dataset.py",
+    "build-seo": "python scripts/generate_seo.py",
+    "verify": "python scripts/verify_project.py && python scripts/verify_data_integrity.py && node --test tests/search-utils.test.mjs",
     "test": "npm run verify"
   },
-  "keywords": ["islamic-library", "hadith", "zero-build", "pwa", "maktabah-maftoohah"],
+  "keywords": [
+    "islamic-library",
+    "lughah",
+    "arabic-dictionary",
+    "kamus-al-munawwir",
+    "zero-build",
+    "pwa",
+    "flipbook",
+    "maktabah-maftoohah"
+  ],
   "author": "Maktabah Maftoohah",
   "license": "MIT"
 }

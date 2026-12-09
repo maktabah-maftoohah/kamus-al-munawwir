@@ -1,0 +1,35 @@
+{
+  "collection": "kamus-al-munawwir",
+  "format": "webp",
+  "width": 880,
+  "quality": 72,
+  "default_edition": "print",
+  "editions": [
+    {
+      "id": "print",
+      "label_ms": "Edisi Cetak (Pustaka Progressif 1997)",
+      "label_en": "Print Edition (Pustaka Progressif 1997)",
+      "label_ar": "الطبعة المطبوعة (مكتبة بروغريسيف ١٩٩٧)",
+      "volumes": {
+        "1": {
+          "volume": 1,
+          "total_leaves": 0,
+          "page_offset": 0,
+          "dir": "./pages/v1",
+          "total_mb": 0,
+          "status": "awaiting_pdf"
+        }
+      }
+    }
+  ],
+  "volumes": {
+    "1": {
+      "volume": 1,
+      "total_leaves": 0,
+      "page_offset": 0,
+      "dir": "./pages/v1",
+      "total_mb": 0,
+      "status": "awaiting_pdf"
+    }
+  }
+}

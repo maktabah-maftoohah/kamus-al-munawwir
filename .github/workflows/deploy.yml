@@ -15,8 +15,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Project & Data Integrity Verification
+        run: |
+          python scripts/verify_project.py
+          python scripts/verify_data_integrity.py
+          node --test tests/search-utils.test.mjs
+
   build:
     runs-on: ubuntu-latest
+    needs: verify
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4

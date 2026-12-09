@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipbook Bukti Digital — Kamus Al-Munawwir | Maktabah Maftoohah</title>
+  <meta name="description" content="Pemapar flipbook dua halaman (RTL) bagi Kamus Al-Munawwir Arab–Indonesia Terlengkap (قاموس المنوّر) dengan pautan terus ke halaman rujukan tepat.">
+  <link rel="canonical" href="https://maktabah-maftoohah.github.io/kamus-al-munawwir/flipbook.html">
+  <meta property="og:image" content="https://maktabah-maftoohah.github.io/kamus-al-munawwir/assets/og-cover.png">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#064e3b">
+
+  <link rel="stylesheet" href="./css/fonts.css?v=1">
+  <link rel="stylesheet" href="./css/flipbook.css?v=1">
+</head>
+<body>
+  <!-- Top Controls Bar -->
+  <header class="fb-header">
+    <div class="fb-header-left">
+      <a href="./index.html" class="fb-back-link" id="fbBackLink" title="Kembali ke Kamus Utama">
+        <img src="./icon.svg" alt="Logo" class="fb-logo">
+        <span id="fbBrandText">← Kamus</span>
+      </a>
+      <div class="fb-title-group">
+        <h1 class="fb-title" id="fbTitle">Flipbook Kamus Al-Munawwir</h1>
+        <span class="fb-subtitle" id="fbPageIndicator">Jilid 1 · Halaman 1</span>
+      </div>
+    </div>
+
+    <div class="fb-toolbar">
+      <div class="fb-vol-switch" id="fbVolSwitch" role="group" aria-label="Volume">
+        <button type="button" class="fb-btn fb-vol-btn active" data-vol="1" id="fbVol1Btn">Jil. 1</button>
+      </div>
+
+      <select id="fbEditionSelect" class="fb-select" aria-label="Edisi" hidden></select>
+
+      <select id="fbSectionSelect" class="fb-select" aria-label="Pilih Huruf Hijaiyah"></select>
+
+      <div class="fb-jump-box">
+        <input type="number" id="fbJumpInput" class="fb-jump-input" min="1" placeholder="Hlm">
+        <button type="button" class="fb-btn" id="fbJumpBtn">Pergi</button>
+      </div>
+
+      <button type="button" class="fb-btn" id="fbSpreadToggleBtn" title="Tukar 1 / 2 Halaman">📖 2 Hlm</button>
+      <button type="button" class="fb-btn" id="fbZoomOutBtn" title="Kecilkan">−</button>
+      <button type="button" class="fb-btn" id="fbZoomResetBtn" title="Set Semula Zum">100%</button>
+      <button type="button" class="fb-btn" id="fbZoomInBtn" title="Besarkan">+</button>
+      <button type="button" class="fb-btn fb-btn-primary" id="fbCopyLinkBtn">🔗 Salin Pautan Bukti</button>
+      <button type="button" class="fb-btn" id="fbEvidenceBtn">📜 Entri &amp; Makna</button>
+      <button type="button" class="fb-btn" id="fbFullscreenBtn" title="Skrin Penuh">⛶</button>
+      <button type="button" class="fb-btn" id="fbThemeBtn" aria-label="Tema">🌙</button>
+      <button type="button" class="fb-btn" id="fbLangBtn" aria-label="Bahasa">MS</button>
+    </div>
+  </header>
+
+  <!-- Main Flipbook Stage -->
+  <main class="fb-workspace" id="fbWorkspace">
+    <div class="fb-stage-wrap">
+      <!-- Left Arrow = Next page in Arabic RTL -->
+      <button type="button" class="fb-nav-arrow fb-nav-left" id="fbNextBtn" title="Halaman Seterusnya (←)" aria-label="Halaman Seterusnya">‹</button>
+
+      <div class="fb-book-viewport" id="fbViewport">
+        <!-- Empty / Awaiting Scan State (shown when total_leaves === 0) -->
+        <section class="fb-empty-state" id="fbEmptyState" hidden>
+          <div class="fb-empty-icon">📖</div>
+          <h2 id="fbEmptyTitle">Pemapar Flipbook Bukti Digital Sedia</h2>
+          <p id="fbEmptyDesc">
+            Imbasan halaman WebP belum dijana lagi. Letakkan fail PDF edisi bercetak Kamus Al-Munawwir yang sah di dalam folder <code>pdf/munawwir1.pdf</code> dan jalankan skrip penukaran untuk mengaktifkan paparan imbasan dua halaman RTL.
+          </p>
+          <pre class="fb-empty-cmd">python scripts/convert_pdfs_to_webp.py --width 880 --quality 72</pre>
+        </section>
+
+        <div class="fb-book" id="fbBook">
+          <!-- Left Page in RTL (Higher page number: leaf + 1) -->
+          <figure class="fb-page fb-page-left" id="fbPageLeft">
+            <div class="fb-page-inner">
+              <div class="fb-target-tag" id="fbTargetLeft" hidden>★ Rujukan Sasaran</div>
+              <img id="fbImgLeft" alt="Halaman Kiri" draggable="false">
+              <figcaption class="fb-page-caption" id="fbCapLeft"></figcaption>
+            </div>
+          </figure>
+
+          <div class="fb-spine" id="fbSpine" aria-hidden="true"></div>
+
+          <!-- Right Page in RTL (Earlier page number: leaf) -->
+          <figure class="fb-page fb-page-right" id="fbPageRight">
+            <div class="fb-page-inner">
+              <div class="fb-target-tag" id="fbTargetRight" hidden>★ Rujukan Sasaran</div>
+              <img id="fbImgRight" alt="Halaman Kanan" draggable="false">
+              <figcaption class="fb-page-caption" id="fbCapRight"></figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Right Arrow = Previous page in Arabic RTL -->
+      <button type="button" class="fb-nav-arrow fb-nav-right" id="fbPrevBtn" title="Halaman Sebelumnya (→)" aria-label="Halaman Sebelumnya">›</button>
+    </div>
+
+    <!-- Scrubber / Page Slider -->
+    <footer class="fb-scrubber-bar">
+      <span class="fb-scrubber-label" id="fbScrubberStart">1</span>
+      <input type="range" id="fbScrubber" class="fb-scrubber" min="0" max="0" value="0" dir="rtl" aria-label="Pelaras Halaman">
+      <span class="fb-scrubber-label" id="fbScrubberEnd">0</span>
+      <span class="fb-scrubber-status" id="fbScrubberStatus"></span>
+    </footer>
+
+    <!-- Collapsible Evidence Transcript & Entries Panel -->
+    <aside class="fb-evidence-drawer" id="fbEvidenceDrawer" hidden>
+      <div class="fb-evidence-header">
+        <h2 id="fbEvidenceTitle">Entri Kamus &amp; Rujukan Halaman</h2>
+        <button type="button" class="fb-btn" id="fbEvidenceCloseBtn">✕</button>
+      </div>
+      <div class="fb-evidence-body" id="fbEvidenceBody"></div>
+    </aside>
+  </main>
+
+  <div class="fb-toast" id="fbToast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/flipbook.js?v=1"></script>
+</body>
+</html>

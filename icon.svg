@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.65"/>
+  <!-- Open Dictionary Book Motif -->
+  <path d="M26 36 C26 31 30 28 36 28 L60 32 L60 94 L34 90 C29 89 26 86 26 81 Z" fill="#ffffff" fill-opacity="0.95"/>
+  <path d="M102 36 C102 31 98 28 92 28 L68 32 L68 94 L94 90 C99 89 102 86 102 81 Z" fill="#f8fafc" fill-opacity="0.9"/>
+  <rect x="61" y="31" width="6" height="64" rx="2" fill="url(#gold)"/>
+  <!-- Lines / Glyph Accent -->
+  <line x1="35" y1="45" x2="53" y2="47" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+  <line x1="35" y1="56" x2="53" y2="58" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+  <line x1="35" y1="67" x2="49" y2="68.5" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <line x1="75" y1="47" x2="93" y2="45" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+  <line x1="75" y1="58" x2="93" y2="56" stroke="#047857" stroke-width="3" stroke-linecap="round"/>
+  <line x1="79" y1="68.5" x2="93" y2="67" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="105" r="4" fill="url(#gold)"/>
+</svg>
